@@ -1,3 +1,7 @@
+## [0.6.5] - 2026-12-29 (minor)
+
+- Add `cdtb:logs:slowest_rq` task that lists the slowest requests in a Rails log.
+
 ## [0.6.4] - 2026-11-17 (minor)
 
 - Add `cdtb:upgrades:hero_content_block_settings:export` and `cdtb:upgrades:hero_content_block_settings:restore` tasks to back up hero content block settings before upgrading to Decidim v0.31 and restore the ones lost by the CTA migration.

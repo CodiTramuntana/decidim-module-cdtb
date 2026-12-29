@@ -113,6 +113,9 @@ Four ENV variables exist to configure its behaviour:
 Available rake tasks to help analize crawlers:
 
 - `bin/rake cdtb:logs:num_rq_per_ip` Counts the number of requests for each IP in the logs. Accepts a logfile param, it must be in log/.
+- `bin/rake 'cdtb:logs:slowest_rq[log/production.log,20]'` Lists the slowest requests in a Rails log, including all HTTP statuses and ties at the limit. The log defaults to `log/production.log` and the number of returned requests defaults to 20. Results include duration, status, method, URL, and request ID.
+
+  If a request's `Started` line is missing or evicted before its `Completed` line, its method and URL are shown as `UNKNOWN`. Duplicate active request IDs stop the task because their URLs cannot be correlated reliably. Results may exceed the limit when there is more than one result with the same duration; URLs may contain sensitive query parameters.
 
 #### Detect spam users
 
