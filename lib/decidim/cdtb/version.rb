@@ -2,7 +2,7 @@
 
 module Decidim
   module Cdtb
-    VERSION = "0.6.4"
+    VERSION = "0.6.5"
     DECIDIM_MIN_VERSION = ">= 0.29.0"
   end
 end

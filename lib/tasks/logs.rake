@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "bigdecimal"
+
 namespace :cdtb do
   namespace :logs do
     desc "Analize logs in Rails format. Counts the number of requests for each IP in the logs. Accepts a log path param."
@@ -54,6 +56,61 @@ namespace :cdtb do
         words= second_part.split
         response_duration= words.first
         puts "#{response_duration.rjust(7, "0")}, #{idx}, #{line[4, 22]}"
+      end
+    end
+
+    desc "Lists the slowest requests in a Rails log, including ties. Accepts a log path and a result limit."
+    task :slowest_rq, [:logfile, :limit] do |_task, args|
+      file_path= args.logfile || "log/production.log"
+      limit_arg= args.limit || "20"
+      raise ArgumentError, "limit must be a positive integer" unless /\A0*[1-9]\d*\z/.match?(limit_arg)
+
+      limit= limit_arg.to_i
+      pending= {}
+      slowest= []
+
+      File.foreach(file_path) do |line|
+        if line.include?("Started ")
+          started= line.match(/\[(?<id>[^\]\s]+)\]\s+Started (?<method>\S+) "(?<url>[^"]*)" for /)
+          next unless started
+
+          id= started[:id]
+          raise ArgumentError, "duplicate active request ID: #{id}" if pending.key?(id)
+
+          pending.shift if pending.size == 10
+          pending[id]= { method: started[:method], url: started[:url] }
+        elsif line.include?("Completed ")
+          completed= line.match(/(?:\[(?<id>[^\]\s]+)\]\s+)?Completed (?<status>\d{3})\b.*?\bin (?<duration>\d+(?:\.\d+)?)ms\b/)
+          next unless completed
+
+          id= completed[:id]
+          request= pending.delete(id)
+          duration_text= completed[:duration]
+          duration= duration_text.include?(".") ? BigDecimal(duration_text) : duration_text.to_i
+          next if slowest.size >= limit && duration < slowest[limit - 1][:duration]
+
+          result= {
+            duration:,
+            duration_text:,
+            status: completed[:status],
+            method: request&.dig(:method),
+            url: request&.dig(:url),
+            id:
+          }
+          position= slowest.bsearch_index { |entry| entry[:duration] < duration } || slowest.size
+          slowest.insert(position, result)
+
+          if slowest.size > limit
+            cutoff= slowest[limit - 1][:duration]
+            slowest.pop while slowest.last[:duration] < cutoff
+          end
+        end
+      end
+
+      puts "DURATION ms | STATUS | HTTP METHOD | REQUEST URL | REQUEST ID"
+      slowest.each do |request|
+        puts "#{request[:duration_text]}ms | #{request[:status]} | #{request[:method] || "UNKNOWN"} | " \
+             "#{request[:url] || "UNKNOWN"} | #{request[:id] || "UNKNOWN"}"
       end
     end
 
