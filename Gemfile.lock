@@ -142,7 +142,7 @@ GIT
 PATH
   remote: .
   specs:
-    decidim-cdtb (0.6.6)
+    decidim-cdtb (0.7.0)
       decidim-core (>= 0.30.0)
       rails (>= 6)
       ruby-progressbar
