@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "decidim/version"
 require "decidim/cdtb/tasks"
 
 namespace :cdtb do
@@ -10,7 +9,7 @@ namespace :cdtb do
       Only youtube is supported right now.
     EODESC
     task fix_youtube: [:environment] do
-      unless Decidim.version >= "0.28"
+      if Gem.loaded_specs.fetch("decidim-core").version < Gem::Version.new("0.28")
         puts "This command is only compatible with Decidim v0.28 or higher"
         exit(-1)
       end

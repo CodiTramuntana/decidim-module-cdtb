@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "decidim/version"
 require "decidim/cdtb/tasks"
 
 namespace :cdtb do
@@ -9,7 +8,7 @@ namespace :cdtb do
       Add content blocks to participatory processes
     EODESC
     task :add_content_blocks, [:content_block_names] => :environment do |_task, args|
-      unless Decidim.version >= "0.28"
+      if Gem.loaded_specs.fetch("decidim-core").version < Gem::Version.new("0.28")
         puts "This command is only compatible with Decidim v0.28 or higher"
         exit(-1)
       end
@@ -50,7 +49,7 @@ namespace :cdtb do
       Move images to content block for the participatory spaces
     EODESC
     task move_images_to_content_block: :environment do
-      unless Decidim.version >= "0.28"
+      if Gem.loaded_specs.fetch("decidim-core").version < Gem::Version.new("0.28")
         puts "This command is only compatible with Decidim v0.28 or higher"
         exit(-1)
       end
