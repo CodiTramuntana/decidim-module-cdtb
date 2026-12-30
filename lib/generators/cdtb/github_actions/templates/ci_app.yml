@@ -9,7 +9,7 @@ on:
   pull_request:
 
 env:
-  RUBY_VERSION: 3.2.6
+  RUBY_VERSION: 3.3.14
   NODE_VERSION: 18.17.1
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: postgres
       redis:
-        image: redis:3.2-alpine
+        image: redis:3.3-alpine
         ports: ["6379:6379"]
     env:
       DB_TEST_DATABASE: app-test

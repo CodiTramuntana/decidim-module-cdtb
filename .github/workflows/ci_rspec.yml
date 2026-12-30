@@ -10,7 +10,7 @@ on:
   pull_request:
 
 env:
-  RUBY_VERSION: 3.2.6
+  RUBY_VERSION: 3.3.14
   NODE_VERSION: 18.17.1
   CI: "true"
 
@@ -22,7 +22,7 @@ jobs:
     strategy:
       matrix:
         ruby:
-          - '3.2.6'
+          - '3.3.14'
     services:
       postgres:
         image: postgres:11
