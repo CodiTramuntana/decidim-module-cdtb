@@ -3,6 +3,8 @@
 - Depend only upon `decidm-core` gem instead of the whole `decidim` gem.
 - Bump minimum Ruby version to 3.3.14.
 - Bump minimum Decidim version to v0.30.
+- Fix Minitest dummy app boot with Decidim v0.30.
+- Use PostgreSQL 16 in RSpec CI and generated app workflows to support UUID migrations.
 
 ## [0.6.5] - 2026-12-29 (minor)
 
