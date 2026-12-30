@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description = "A gem to help managing Decidim applications."
   spec.homepage = "https://github.com/CodiTramuntana/decidim-module-cdtb"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.2.6"
+  spec.required_ruby_version = ">= 3.3.14"
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
@@ -29,7 +29,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "decidim", Decidim::Cdtb::DECIDIM_MIN_VERSION
+  spec.add_dependency "decidim-core", Decidim::Cdtb::DECIDIM_MIN_VERSION
   spec.add_dependency "rails", ">= 6"
   spec.add_dependency "ruby-progressbar"
 
